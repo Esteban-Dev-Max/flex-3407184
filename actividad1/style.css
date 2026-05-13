@@ -1,0 +1,72 @@
+/* Reset de márgenes y paddings */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+}
+
+/* Contenedor principal del menú */
+.navbar{
+    display: flex;
+    justify-content: space-around; /* Reparte los 3 bloques en la barra */
+    align-items: center;         /* Centra todo verticalmente */
+    background-color: black;
+    width: 100%;
+    height: 100px;
+    padding: 0 20px;
+}
+
+/* Estilos del Logo (Izquierda) */
+.navbar__logo{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.navbar__logo__img{
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+/* Estilos del Menú (Centro) */
+.navbar__menu{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navbar__menu__item{
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+}
+
+.navbar__menu__item:hover{
+    color: #39A900; /* Color verde opcional al pasar el mouse */
+}
+
+/* Estilos del Login (Derecha) */
+.navbar__login{
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espacio entre el icono y el texto */
+}
+
+.navbar__login__img{
+    width: 80px; /* Tamaño del icono de inicio de sesión */
+    height: 80px;
+    object-fit: contain;
+}
+
+.navbar__login__text{
+    font-size: 18px;
+    cursor: pointer;
+}
