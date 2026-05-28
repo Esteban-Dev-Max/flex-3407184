@@ -1,0 +1,8 @@
+Coloca aquí tus imágenes (PNG, JPG, WEBP).
+
+Nombres usados en evidencia.html:
+  - python.png
+  - ingles.png
+  - matematicas.png
+
+Puedes usar otros nombres: solo cambia el atributo src en cada <img>.

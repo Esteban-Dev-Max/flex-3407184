@@ -1,0 +1,143 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --altura-total: 600px;
+    --filas-horario: 6;
+    --alto-encabezado: 65.5px;
+}
+
+.container {
+    display: flex;
+    margin: 20px auto;
+    flex-direction: row;
+    width: 90%;
+    height: var(--altura-total);
+    border: 1px solid #000;
+}
+
+.horas {
+    width: 20%;
+    height: var(--altura-total);
+    border-right: 1px solid rgba(75, 75, 75, 0.97);
+    display: flex;
+    flex-direction: column;
+}
+
+.hora {
+    flex: 1;
+    border-bottom: 1px dashed rgba(75, 75, 75, 0.97);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    font-size: 0.85rem;
+}
+
+.hora--vacia {
+    flex: 0 0 var(--alto-encabezado);
+    border-bottom: 1px dashed rgba(75, 75, 75, 0.97);
+}
+
+.hora:last-child {
+    border-bottom: none;
+}
+
+.dias {
+    display: flex;
+    flex-direction: row;
+    width: 80%;
+    height: var(--altura-total);
+}
+
+.dia {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(75, 75, 75, 0.97);
+    min-width: 0;
+}
+
+.dia:last-child {
+    border-right: none;
+}
+
+.encabezado {
+    flex: 0 0 var(--alto-encabezado);
+    border-bottom: 1px dashed rgba(75, 75, 75, 0.97);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+/* Cuadrícula alineada con las 6 franjas horarias */
+.dia-grid {
+    flex: 1;
+    display: grid;
+    grid-template-rows: repeat(var(--filas-horario), 1fr);
+    position: relative;
+    padding: 4px;
+    gap: 4px;
+}
+
+/* Bloque de clase: ocupa varias filas según --inicio y --fin */
+.clase {
+    grid-row: var(--inicio) / var(--fin);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    min-height: 0;
+    align-items: center;
+    text-align: center;
+    box-shadow:0 6px 12px rgba(0, 0, 0, 0.3), 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.clase--python {
+    background-color: rgb(191, 191, 191);
+}
+
+.clase--ingles {
+    background-color: rgb(209, 161, 161);
+}
+
+.clase--mate {
+    background-color: rgb(161, 191, 209);
+}
+
+/* AQUÍ ESTÁ EL CAMBIO PRINCIPAL PARA LAS IMÁGENES REDONDAS */
+.clase-imagen {
+    width: 72px;            /* Definimos un ancho fijo */
+    height: 72px;           /* El mismo alto para que sea un cuadrado perfecto */
+    object-fit: cover;      /* Evita que la foto se deforme al recortarse */
+    border-radius: 50%;     /* Hace que el cuadrado se vuelva un círculo perfecto */
+    background-color: rgba(255, 255, 255, 0.5);
+    display: block;
+    margin: 0 auto;         /* Asegura que quede centrada */
+}
+
+/* Si aún no tienes la imagen, se ve un recuadro gris */
+.clase-imagen:not([src]),
+.clase-imagen[src=""] {
+    display: none;
+}
+
+.clase-titulo {
+    font-size: 0.9rem;
+    line-height: 1.2;
+}
+
+/* Corregido de .clase-notes a .clase-notas para que coincida con tu HTML */
+.clase-notas {
+    font-size: 0.75rem;
+    opacity: 0.85;
+    line-height: 1.3;
+}
